@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Withdrawal Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .status {
+      float: right;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .pending { background: orange; }
+    .approved { background: green; }
+    .rejected { background: red; }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Withdrawal History</h2><div id="transactions"></div>
+
+<button onclick="addTransaction()">+ New Withdrawal</button>
+
+  </div>  <script>
+    let transactions = [
+      { amount: 9586.51, status: 'Pending', id: 'TX12345' },
+      { amount: 9586.51, status: 'Rejected', id: 'TX67890' }
+    ];
+
+    function render() {
+      const container = document.getElementById('transactions');
+      container.innerHTML = '';
+
+      transactions.forEach(tx => {
+        const div = document.createElement('div');
+        div.className = 'card';
+
+        let statusClass = tx.status.toLowerCase();
+
+        div.innerHTML = `
+          <strong>Withdraw via Bank</strong>
+          <span class="status ${statusClass}">${tx.status}</span>
+          <p>Amount: SAR ${tx.amount}</p>
+          <p>ID: ${tx.id}</p>
+          <button onclick="updateStatus('${tx.id}')">Change Status</button>
+        `;
+
+        container.appendChild(div);
+      });
+    }
+
+    function addTransaction() {
+      const newTx = {
+        amount: (Math.random() * 10000).toFixed(2),
+        status: 'Pending',
+        id: 'TX' + Math.floor(Math.random() * 100000)
+      };
+      transactions.unshift(newTx);
+      render();
+    }
+
+    function updateStatus(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (tx.status === 'Pending') tx.status = 'Approved';
+      else if (tx.status === 'Approved') tx.status = 'Rejected';
+      else tx.status = 'Pending';
+      render();
+    }
+
+    render();
+  </script></body>
+</html>
